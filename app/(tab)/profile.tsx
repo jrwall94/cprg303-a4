@@ -1,5 +1,12 @@
 import { Controller, useForm } from "react-hook-form";
-import { Alert, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import {
+  Alert,
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
 import { useAuth } from "../../context/AuthContext";
 
 type ProfileForm = {
@@ -75,7 +82,12 @@ const styles = StyleSheet.create({
   container: { flex: 1, padding: 24, backgroundColor: "#F8FAFC" },
   title: { marginTop: 24, fontSize: 30, fontWeight: "700", color: "#0F172A" },
   help: { marginTop: 8, marginBottom: 18, color: "#64748B" },
-  label: { marginTop: 12, marginBottom: 6, fontWeight: "600", color: "#334155" },
+  label: {
+    marginTop: 12,
+    marginBottom: 6,
+    fontWeight: "600",
+    color: "#334155",
+  },
   input: {
     borderWidth: 1,
     borderColor: "#CBD5E1",
