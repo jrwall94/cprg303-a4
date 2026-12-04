@@ -15,7 +15,7 @@ import { z } from "zod";
 import { useAuth } from "../context/AuthContext";
 
 const loginSchema = z.object({
-  email: z.string().trim().email("Enter a valid email address."),
+  email: z.email("Enter a valid email address.").trim(),
   password: z.string().min(6, "Password must have at least 6 characters."),
 });
 
@@ -103,7 +103,9 @@ export default function LoginScreen() {
       <Pressable
         style={[styles.primaryButton, isSubmitting && styles.disabledButton]}
         disabled={isSubmitting}
-        onPress={handleSubmit(onSubmit)}
+        onPress={() => {
+          void handleSubmit(onSubmit)();
+        }}
       >
         {isSubmitting ? (
           <ActivityIndicator color="#FFFFFF" />
@@ -156,7 +158,7 @@ const styles = StyleSheet.create({
     padding: 15,
     borderRadius: 10,
     alignItems: "center",
-    backgroundColor: " #2563EB",
+    backgroundColor: "#2563EB",
   },
   disabledButton: { opacity: 0.6 },
   primaryButtonText: { color: "#FFFFFF", fontWeight: "700", fontSize: 16 },

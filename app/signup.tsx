@@ -146,7 +146,9 @@ export default function SignUpScreen() {
       <Pressable
         style={[styles.primaryButton, isSubmitting && styles.disabledButton]}
         disabled={isSubmitting}
-        onPress={handleSubmit(onSubmit)}
+        onPress={() => {
+          void handleSubmit(onSubmit)();
+        }}
       >
         {isSubmitting ? (
           <ActivityIndicator color="#FFFFFF" />

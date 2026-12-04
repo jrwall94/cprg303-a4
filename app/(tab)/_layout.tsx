@@ -13,20 +13,20 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="profile"
+        name="entry"
         options={{
-          title: "Profile",
+          title: "Add Entry",
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="person-outline" color={color} size={size} />
+            <Ionicons name="pencil-outline" color={color} size={size} />
           ),
         }}
       />
       <Tabs.Screen
-        name="settings/index"
+        name="profile"
         options={{
-          title: "Settings",
+          title: "Account",
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="settings-outline" color={color} size={size} />
+            <Ionicons name="person-outline" color={color} size={size} />
           ),
         }}
       />

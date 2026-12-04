@@ -11,11 +11,12 @@ function AuthGuard({ children }: PropsWithChildren) {
   useEffect(() => {
     if (isLoading) return;
 
-    const inTabGroup = segments[0] === "(tab)";
+    const isProtectedRoute =
+      segments[0] === "(tab)" || segments[0] === "entries";
     const onPublicAuthScreen =
       segments[0] === "login" || segments[0] === "signup";
 
-    if (!session && inTabGroup) {
+    if (!session && isProtectedRoute) {
       router.replace("/login");
     } else if (session && onPublicAuthScreen) {
       router.replace("/(tab)/home");
@@ -42,6 +43,16 @@ export default function RootLayout() {
           <Stack.Screen name="login" />
           <Stack.Screen name="signup" />
           <Stack.Screen name="(tab)" />
+          <Stack.Screen
+            name="entries/[id]"
+            options={{
+              headerShown: true,
+              title: "Journal Entry",
+              headerStyle: { backgroundColor: "#F8FAFC" },
+              headerTintColor: "#0F172A",
+              headerShadowVisible: false,
+            }}
+          />
         </Stack>
       </AuthGuard>
     </AuthProvider>
